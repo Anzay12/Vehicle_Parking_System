@@ -1,0 +1,104 @@
+/* ==================== Footer Styles ==================== */
+
+.app-footer {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+    color: var(--text-light);
+    padding: var(--spacing-xl) 0;
+    margin-top: auto;
+    box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.app-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+}
+
+.app-footer .container-fluid {
+    position: relative;
+    z-index: 1;
+}
+
+.app-footer h6 {
+    color: var(--text-light);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.app-footer h6 i {
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.app-footer .text-end {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.app-footer span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: color var(--transition-fast);
+}
+
+.app-footer span:hover {
+    color: var(--accent-color);
+}
+
+.app-footer span i {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+}
+
+.app-footer small {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: var(--font-size-sm);
+}
+
+/* ==================== Footer Responsive Design ==================== */
+
+@media (max-width: 768px) {
+    .app-footer {
+        padding: var(--spacing-lg) 0;
+    }
+    
+    .app-footer .row {
+        text-align: center !important;
+    }
+    
+    .app-footer .text-end {
+        justify-content: center;
+        margin-top: var(--spacing-md);
+    }
+    
+    .app-footer span {
+        display: block;
+        margin: var(--spacing-xs) 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .app-footer h6 {
+        font-size: var(--font-size-base);
+        justify-content: center;
+    }
+    
+    .app-footer .text-end {
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+}
+

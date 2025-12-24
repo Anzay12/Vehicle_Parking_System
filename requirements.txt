@@ -1,0 +1,78 @@
+# ==================== Core Flask Packages ====================
+Flask==3.1.1
+Werkzeug==3.1.3
+Jinja2==3.1.6
+MarkupSafe==3.0.2
+itsdangerous==2.2.0
+click==8.2.1
+blinker==1.9.0
+
+# ==================== Flask Extensions ====================
+Flask-CORS==4.0.0
+Flask-SQLAlchemy==3.1.1
+Flask-Mail==0.9.1
+Flask-Caching==1.10.1
+Flask-Security-Too==5.6.2
+Flask-Login==0.6.3
+Flask-Principal==0.4.0
+Flask-WTF==1.2.2
+
+# ==================== Database ====================
+SQLAlchemy==2.0.28
+alembic==1.15.2
+
+# ==================== Security & Authentication ====================
+bcrypt==4.3.0
+passlib==1.7.4
+argon2-cffi==23.1.0
+argon2-cffi-bindings==21.2.0
+PyJWT==2.10.1
+
+# ==================== Celery & Task Queue ====================
+celery==5.3.6
+celery[redis]==5.3.6
+redis==5.0.1
+kombu==5.5.3
+amqp==5.3.1
+billiard==4.2.1
+vine==5.1.0
+
+# ==================== Email Validation ====================
+email-validator==2.0.0
+dnspython==2.7.0
+
+# ==================== Utilities ====================
+python-dotenv==1.0.0
+python-dateutil==2.9.0.post0
+pytz==2025.1
+tzdata==2025.2
+six==1.17.0
+certifi==2025.4.26
+urllib3==2.4.0
+idna==3.10
+charset-normalizer==3.4.2
+requests==2.32.3
+
+# ==================== Form Handling ====================
+WTForms==3.2.1
+speaklater==1.3
+
+# ==================== Internationalization ====================
+Babel==2.17.0
+flask-babel==4.0.0
+
+# ==================== Additional Dependencies ====================
+cffi==1.17.1
+pycparser==2.22
+greenlet==3.2.2
+typing_extensions==4.12.2
+importlib_resources==6.5.2
+packaging==24.2
+setuptools==75.1.0
+wheel==0.44.0
+
+# ==================== Optional: Development Tools ====================
+# Uncomment if needed for development
+# gunicorn==21.2.0
+# flower==1.2.0
+

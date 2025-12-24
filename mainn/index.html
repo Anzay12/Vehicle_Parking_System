@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ParkSmart - Vehicle Parking Management System</title>
+    
+    <!-- External CSS Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS Files - Using Flask url_for for static files -->
+    <link href="{{ url_for('static', filename='css/global.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/navbar.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/home.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/auth.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/footer.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+    
+    <!-- Admin specific CSS -->
+    <link href="{{ url_for('static', filename='css/ad_navbar.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/ad_dashboard.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/ad_summary.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/records.css') }}" rel="stylesheet">
+    
+    <!-- User specific CSS -->
+    <link href="{{ url_for('static', filename='css/us_dashboard.css') }}" rel="stylesheet">
+
+    <!--==================== Vue.js and Dependencies ======================-->
+    <!-- Vue 2 for Vehicle Parking App -->
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.6.14/dist/vue.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue-router@3.5.3/dist/vue-router.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    
+    <!--===================== Chart.js for Charts =========================-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    
+    <!--================== Bootstrap JS ===========================-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <div class="loading-container d-flex justify-content-center align-items-center" style="height: 100vh;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+    </div>
+    
+    <!--=================== Initialize HTTP Client ====================-->
+    <script>
+        // Initialize axios + shared http client for SPA
+        axios.defaults.baseURL = '/api';
+        axios.defaults.withCredentials = true;
+
+        const httpClient = axios.create({
+            baseURL: '/api',
+            timeout: 10000,
+            withCredentials: true
+        });
+
+        window.httpClient = httpClient;
+    </script>
+    
+    <!--=================== Common Components ====================-->
+    <!-- Load order matters - dependencies first -->
+    
+    <!-- Navigation Component -->
+    <script src="/template/same/nav_comp.js"></script>
+    
+    <!-- Home/Landing Component -->
+    <script src="/template/same/home_comp.js"></script>
+    
+    <!-- Authentication Component -->
+    <script src="/template/same/authentication.js"></script>
+    
+    <!-- Footer Component -->
+    <script src="/template/same/footer_comp.js"></script>
+    
+    <!--====================== Admin Components =================-->
+    
+    <!-- Admin Navigation -->
+    <script src="/template/admin/ad_navbar.js"></script>
+    
+    <!-- Admin Dashboard -->
+    <script src="/template/admin/ad_dashboard.js"></script>
+    
+    <!-- Admin Summary/Analytics -->
+    <script src="/template/admin/ad_summary.js"></script>
+    
+    <!-- Admin Records -->
+    <script src="/template/admin/ad_record.js"></script>
+    
+    <!-- Admin Parking Lot Manager -->
+    <script src="/template/admin/ad_park_lot.js"></script>
+    
+    <!-- Admin User Management -->
+    <script src="/template/admin/ad_man_us.js"></script>
+    
+    <!-- Admin Search (if exists) -->
+    <script src="/template/admin/ad_search.js"></script>
+    
+    <!-- Admin Settings -->
+    <script src="/template/admin/ad_settings.js"></script>
+    
+    <!--============================ User Components ========================-->
+    
+    <!-- User Navigation -->
+    <script src="/template/user/us_navbar.js"></script>
+    
+    <!-- User Dashboard -->
+    <script src="/template/user/us_dash.js"></script>
+    
+    <!-- User Profile -->
+    <script src="/template/user/us_profile.js"></script>
+    
+    <!-- User Summary/Reports -->
+    <script src="/template/user/us_summary.js"></script>
+    
+    <!--=================== Component Name Aliases ====================-->
+    <!-- Map actual component names to expected names used in main.js -->
+    <script>
+        // Function to map component aliases
+        function mapComponentAliases() {
+            // Map actual component names to expected names
+            // Common Components
+            if (window.MainLanding) window.Home = window.MainLanding;
+            if (window.TopNav) window.Navbar = window.TopNav;
+            if (window.AppFooter) window.Footer = window.AppFooter;
+            
+            // Admin Components
+            if (window.AdminHeader) window.AdminNavbar = window.AdminHeader;
+            if (window.AdminPanel) window.AdminDashboard = window.AdminPanel;
+            if (window.AdminOverview) window.AdminSummary = window.AdminOverview;
+            if (window.AdminParkingLogs) window.AdminRecords = window.AdminParkingLogs;
+            if (window.ParkingLotManager) window.ParkingLotManager = window.ParkingLotManager;
+            if (window.ManageUser) window.ManageUser = window.ManageUser;
+            
+            // User Components
+            if (window.ParkingNavbar) window.UserNavbar = window.ParkingNavbar;
+            if (window.ParkingDashboard) window.UserDashboard = window.ParkingDashboard;
+            if (window.UserProfile) window.UserProfile = window.UserProfile;
+            if (window.ParkingOverview) {
+                window.UserReport = window.ParkingOverview;
+                window.UserSummary = window.ParkingOverview;
+            }
+            
+            console.log('Component aliases mapped. Available components:', {
+                Home: !!window.Home,
+                Navbar: !!window.Navbar,
+                Footer: !!window.Footer,
+                AdminNavbar: !!window.AdminNavbar,
+                AdminDashboard: !!window.AdminDashboard,
+                AdminSummary: !!window.AdminSummary,
+                AdminRecords: !!window.AdminRecords,
+                UserNavbar: !!window.UserNavbar,
+                UserDashboard: !!window.UserDashboard
+            });
+        }
+        
+        // Try mapping immediately and also on DOM ready
+        mapComponentAliases();
+        document.addEventListener('DOMContentLoaded', mapComponentAliases);
+        
+        // Also try after a short delay to ensure all scripts loaded
+        setTimeout(mapComponentAliases, 500);
+    </script>
+    
+    <!--============= Main Application Script (Load Last) ==========================-->
+    <script src="/template/main.js"></script>
+</body>
+</html>
