@@ -416,8 +416,7 @@ All API responses are returned in **JSON format** and are cached where appropria
 
 ---
 
-## Video Link
-[MAD_2_DEMO_VIDEO]
+
 
 ---
 
